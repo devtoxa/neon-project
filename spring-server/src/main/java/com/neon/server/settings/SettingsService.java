@@ -52,7 +52,9 @@ public class SettingsService {
 	private java.util.Map<String, String> defaults() {
 		java.util.Map<String, String> m = new java.util.LinkedHashMap<>();
 		m.put(FORECAST_ENABLED, "true");
-		m.put(AUTO_ORDER_ENABLED, "true");
+		// 자동발주 OFF(기본): 관리자가 발주 탭에서 전체발주·선택발주를 직접 사용.
+		// 자동발주 ON: 발주 탭이 잠기고 수동 발주 API도 차단된다.
+		m.put(AUTO_ORDER_ENABLED, "false");
 		m.put(DEFAULT_SAFETY_STOCK, "10");
 		m.put(FORECAST_HORIZON, "7");
 		m.put(FORECAST_DISPLAY, "30");
@@ -97,6 +99,10 @@ public class SettingsService {
 
 	public boolean isForecastEnabled() {
 		return getBool(FORECAST_ENABLED, true);
+	}
+
+	public boolean isAutoOrderEnabled() {
+		return getBool(AUTO_ORDER_ENABLED, false);
 	}
 
 	public int defaultSafetyStock() {

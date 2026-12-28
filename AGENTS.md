@@ -26,6 +26,8 @@
 - 카테고리 랭킹(홈 카테고리 카드·카테고리 페이지 우측 패널)에서 순위 변동(▲▼) 표시 제거. 판매량 순 정렬과 순위 숫자만 표시 (`RankItem`에서 delta 제거)
 - 헤더 회원정보 드롭다운은 `.profile-ic`/`#profileMenu` 클릭을 document 닫기 핸들러에서 무시해 실제 클릭으로 열리도록 처리
 - 발주 수량은 1보다 커야 함: 추천 발주량이 1이면 2로 발주 (`PurchaseService`), 후보는 추천 발주량 > 0
+- 자동발주 설정(`autoOrder.enabled`, 기본 OFF): 관리자 설정의 "자동발주" ON/OFF 토글. ON이면 관리자 좌측 메뉴의 발주 탭을 회색(`span.item.disabled`, 클릭 불가)으로 잠그고, `/admin/orders` 직접 접근 시에도 안내 박스(`#autoOrderLocked`)만 표시하며 후보를 불러오지 않음. 대시보드의 발주 필요 KPI·더보기 버튼은 설정으로 이동. 서버 `PurchaseService.autoOrder`도 ON일 때 400으로 차단. OFF이면 기존 전체발주·선택발주 사용 가능
+- 관리자 ON/OFF 플래그는 프론트 `useAdminFlagsStore`(Zustand, 메모리)에 보관하고 `AdminShell`이 `/admin/settings`를 읽어 채우며, 설정 페이지 토글 시 즉시 갱신
 - 사용자 화면에는 안전재고 수치 비노출(상품 상세는 현재 재고만). 관리자 화면에만 안전재고 표시
 - 사용자 화면에는 상품 위치(창고 위치 A-1 등)도 비노출. `PublicProductDto`에서 location을 제거하고 관리자 DTO에만 포함(사용자 상세에는 브랜드·분류·상태만 표시)
 - 상품 상세의 리뷰 댓글·의견 댓글은 5개씩 서버 페이징(다른 목록과 동일). 상품 상세 응답은 `reviewCount`·`opinionCount`만 담고 목록은 `GET /shop/products/{id}/reviews|opinions?page=&size=5`(관리자는 `/admin/products/{id}/reviews|opinions`)로 페이지 단위 조회. 사용자·관리자 상품 상세 화면 모두 각 섹션 하단에 Pager 표시, 의견 추가/삭제 후 개수와 페이지를 다시 불러옴

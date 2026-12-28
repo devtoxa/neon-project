@@ -6,8 +6,8 @@ import PageHead from '@/components/PageHead';
 import { Pager } from '@/components/Pagination';
 import StatusBadge from '@/components/StatusBadge';
 import { errMsg, get, post } from '@/lib/api';
-import { toast } from '@/lib/store';
-import type { CandidatePage, PurchaseDto } from '@/lib/types';
+import { toast, useAdminFlagsStore } from '@/lib/store';
+import type { CandidatePage, PurchaseDto, SettingsDto } from '@/lib/types';
 
 const CATS = ['전체', '조명', '전기', '철물'];
 
@@ -26,6 +26,33 @@ export default function AdminOrdersPage() {
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const [placing, setPlacing] = useState(false);
 
+  // 자동발주 ON이면 발주 탭을 잠근다. (설정 페이지에서 토글하면 store가 즉시 갱신됨)
+  const autoOrderEnabled = useAdminFlagsStore((s) => s.autoOrderEnabled);
+  const setFlags = useAdminFlagsStore((s) => s.setFlags);
+  const [flagsReady, setFlagsReady] = useState(autoOrderEnabled !== null);
+
+  useEffect(() => {
+    if (autoOrderEnabled !== null) {
+      setFlagsReady(true);
+      return;
+    }
+    let alive = true;
+    get<SettingsDto>('/admin/settings')
+      .then((s) => {
+        if (!alive) return;
+        setFlags({ autoOrderEnabled: s.autoOrderEnabled, forecastEnabled: s.forecastEnabled });
+        setFlagsReady(true);
+      })
+      .catch((e) => {
+        if (!alive) return;
+        toast(errMsg(e));
+        setFlagsReady(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [autoOrderEnabled, setFlags]);
+
   const load = useCallback(async (cat: string, query: string, p: number) => {
     try {
       const res = await get<CandidatePage>(
@@ -39,8 +66,10 @@ export default function AdminOrdersPage() {
   }, []);
 
   useEffect(() => {
+    // 자동발주 ON(또는 설정 확인 중)이면 후보를 불러오지 않는다.
+    if (autoOrderEnabled !== false) return;
     void load(category, q, page);
-  }, [category, q, page, load]);
+  }, [category, q, page, load, autoOrderEnabled]);
 
   const visible = data?.content ?? [];
   const allSel = visible.length > 0 && visible.every((p) => selectedIds.includes(p.productId));
@@ -85,6 +114,55 @@ export default function AdminOrdersPage() {
   };
 
   const forecastOff = data !== null && !data.forecastEnabled;
+
+  if (!flagsReady) {
+    return (
+      <>
+        <PageHead
+          title="발주하기"
+          desc="재고 부족과 수요예측 부족 상품을 모아 보여줘요 · 체크 후 전체발주하면 재고에 바로 반영돼요"
+        />
+        <div className="boot-loading">설정을 확인하는 중...</div>
+      </>
+    );
+  }
+
+  if (autoOrderEnabled === null) {
+    return (
+      <>
+        <PageHead
+          title="발주하기"
+          desc="재고 부족과 수요예측 부족 상품을 모아 보여줘요 · 체크 후 전체발주하면 재고에 바로 반영돼요"
+        />
+        <div className="box">설정을 확인하지 못했어요. 새로고침 후 다시 시도해 주세요.</div>
+      </>
+    );
+  }
+
+  // 자동발주가 켜져 있으면 발주 탭을 건드릴 수 없도록 안내만 표시한다.
+  if (autoOrderEnabled) {
+    return (
+      <>
+        <PageHead
+          title="발주하기"
+          desc="재고 부족과 수요예측 부족 상품을 모아 보여줘요 · 체크 후 전체발주하면 재고에 바로 반영돼요"
+        />
+        <div className="box" id="autoOrderLocked">
+          <b>자동발주가 켜져 있어 발주 탭을 사용할 수 없어요.</b>
+          <p className="muted" style={{ marginTop: 6, lineHeight: 1.5 }}>
+            자동발주가 ON인 동안에는 수동 발주(전체발주·선택발주)를 건드릴 수 없어요.
+            <br />
+            발주 탭을 사용하려면 설정에서 자동발주를 OFF로 바꿔 주세요.
+          </p>
+          <p style={{ marginTop: 10 }}>
+            <button className="act" onClick={() => router.push('/admin/settings')}>
+              설정으로 이동
+            </button>
+          </p>
+        </div>
+      </>
+    );
+  }
 
   return (
     <>

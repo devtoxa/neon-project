@@ -8,7 +8,6 @@ neon-project/
 ├─ spring-server/  Spring Boot 4.1.4 / JDK 25 (:8080)  인증·상품·재고·주문·발주·문의·리뷰·설정·판매
 ├─ nextjs-front/   Next.js 16 / React 19 / Zustand / Tailwind (:3000)  관리자·사용자 화면
 ├─ scripts/        로컬 실행 스크립트 (PowerShell)
-├─ presentation/   발표 자료 (PPTX·PDF·시연 영상 MP4, presentation/README.md 참고)
 └─ .env            로컬 개발 비밀값 (git 제외, .env.example 참고)
 ```
 
@@ -127,9 +126,9 @@ npm run dev
 - `/admin/sales` — 월 이동 캘린더(일/공휴일 빨강, 토 파랑, 오늘 테두리, 선택 날짜 주황 테두리, 상태별 건수 텍스트, 매출 합계), 판매 관리(날짜 선택 시 해당 날짜 기록/주문, 미선택 시 전체 주문), 상태 버튼/셀렉트
 - `/admin/products`, `/admin/products/new`, `/admin/products/[id]`, `/admin/products/[id]/edit` — 목록/검색/카테고리 칩/상태 변경, 상세, 등록·수정(이미지 다중 업로드, 상세 설명 에디터)
 - `/admin/inventory`, `/admin/inventory/movements` — 부족 우선 정렬, −/입력/+ 후 ✓확인(수동조정), 재고 변동 이력
-- `/admin/orders` — 재고부족/수요예측부족 후보, 체크 후 **전체발주** / **선택발주** (즉시 재고 반영 + 발주 기록)
+- `/admin/orders` — 재고부족/수요예측부족 후보, 체크 후 **전체발주** / **선택발주** (즉시 재고 반영 + 발주 기록). 설정의 자동발주가 ON이면 이 탭은 회색 처리되어 접근할 수 없고, OFF일 때만 사용 가능
 - `/admin/inquiries`, `/admin/inquiries/[id]` — 고객문의 목록/상세/답글
-- `/admin/settings` — 발주 추천 ON/OFF, 기본 안전재고, 데이터 초기화, 회원 관리(활성/비활성)
+- `/admin/settings` — 발주 추천 ON/OFF, 자동발주 ON/OFF(ON이면 발주 탭이 회색으로 잠기고 접근·수동 발주 차단), 기본 안전재고, 데이터 초기화, 회원 관리(활성/비활성)
 
 ### 화면 규칙
 - 사용자 화면에는 **안전재고 수치와 상품 위치(창고 위치)를 표시하지 않습니다**(상품 상세는 현재 재고만, 위치는 관리자 화면에만 표시).

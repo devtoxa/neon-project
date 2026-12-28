@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import PageHead from '@/components/PageHead';
 import StatusBadge from '@/components/StatusBadge';
 import { errMsg, get, patch, post } from '@/lib/api';
-import { toast, useAuthStore } from '@/lib/store';
+import { toast, useAdminFlagsStore, useAuthStore } from '@/lib/store';
 import type { MemberDto, PageResult, SettingsDto } from '@/lib/types';
 
 export default function AdminSettingsPage() {
@@ -13,16 +13,18 @@ export default function AdminSettingsPage() {
   const [memberTotal, setMemberTotal] = useState(0);
   const [defaultSafety, setDefaultSafety] = useState('10');
   const [busy, setBusy] = useState(false);
+  const setFlags = useAdminFlagsStore((s) => s.setFlags);
 
   const loadSettings = useCallback(async () => {
     try {
       const s = await get<SettingsDto>('/admin/settings');
       setSettings(s);
       setDefaultSafety(String(s.defaultSafetyStock));
+      setFlags({ autoOrderEnabled: s.autoOrderEnabled, forecastEnabled: s.forecastEnabled });
     } catch (e) {
       toast(errMsg(e));
     }
-  }, []);
+  }, [setFlags]);
 
   const loadMembers = useCallback(async () => {
     try {
@@ -46,7 +48,26 @@ export default function AdminSettingsPage() {
         forecastEnabled: !settings.forecastEnabled,
       });
       setSettings(updated);
+      setFlags({ autoOrderEnabled: updated.autoOrderEnabled, forecastEnabled: updated.forecastEnabled });
       toast(`발주 추천 자동관리를 ${updated.forecastEnabled ? 'ON' : 'OFF'}로 바꿨어요`);
+    } catch (e) {
+      toast(errMsg(e));
+    }
+  };
+
+  const toggleAutoOrder = async () => {
+    if (!settings) return;
+    try {
+      const updated = await patch<SettingsDto>('/admin/settings', {
+        autoOrderEnabled: !settings.autoOrderEnabled,
+      });
+      setSettings(updated);
+      setFlags({ autoOrderEnabled: updated.autoOrderEnabled, forecastEnabled: updated.forecastEnabled });
+      toast(
+        updated.autoOrderEnabled
+          ? '자동발주를 ON으로 바꿨어요 · 발주 탭이 잠겼어요'
+          : '자동발주를 OFF로 바꿨어요 · 발주 탭을 사용할 수 있어요',
+      );
     } catch (e) {
       toast(errMsg(e));
     }
@@ -93,7 +114,7 @@ export default function AdminSettingsPage() {
     <>
       <PageHead
         title="설정"
-        desc="발주 추천 ON/OFF · 기본 안전재고 · 회원 관리(관리자 1:N 사용자)"
+        desc="발주 추천 ON/OFF · 자동발주 ON/OFF · 기본 안전재고 · 회원 관리(관리자 1:N 사용자)"
       />
 
       <div className="box">
@@ -107,6 +128,16 @@ export default function AdminSettingsPage() {
               <span style={{ color: '#666' }}>
                 최근 84일 일별 순판매로 이동평균(7일)과 지수평활법(α=0.3)을 비교해 WAPE가 낮은 방식으로 발주량을 자동
                 계산해요 (표시 기간 +{settings.forecastDisplayDays}일 고정, OFF면 추천·발주 사용 불가)
+              </span>
+            </p>
+            <p>
+              자동발주{' '}
+              <button className="act" onClick={() => void toggleAutoOrder()}>
+                {settings.autoOrderEnabled ? 'ON' : 'OFF'}
+              </button>{' '}
+              <span style={{ color: '#666' }}>
+                ON이면 관리자 발주 탭이 잠기고(회색 처리) 수동 발주를 건드릴 수 없어요. OFF이면 발주 탭에서
+                전체발주·선택발주를 사용할 수 있어요.
               </span>
             </p>
             <p>

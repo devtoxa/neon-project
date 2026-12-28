@@ -61,6 +61,9 @@ public class PurchaseService {
 	 */
 	@Transactional
 	public synchronized PurchaseDto autoOrder(AutoOrderRequest req, String actor) {
+		if (settingsService.isAutoOrderEnabled()) {
+			throw ApiException.badRequest("자동발주가 켜져 있어 수동 발주를 사용할 수 없어요. 설정에서 자동발주를 끄면 사용할 수 있어요.");
+		}
 		if (!settingsService.isForecastEnabled()) {
 			throw ApiException.badRequest("발주 추천이 꺼져 있어요");
 		}

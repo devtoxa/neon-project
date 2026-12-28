@@ -326,6 +326,11 @@ body.user .site-footer{display:block}
 /* ================= NEON Next.js additions ================= */
 /* keep the chatbot panel fully above the floating button */
 .chat{bottom:80px}
+/* 자동발주 ON일 때 관리자 발주 탭: 회색 처리하고 클릭할 수 없게 함 */
+nav span.item{display:block}
+nav .item.disabled{color:#aaa;cursor:not-allowed;background:#f7f7f7}
+nav .item.disabled small{color:#bbb}
+nav .item.disabled:hover{background:#f7f7f7}
 /* header profile icon: uploaded photo replaces the default person icon */
 .profile-avatar{width:24px;height:24px;border-radius:50%;object-fit:cover;display:block;border:1px solid #ddd}
 .mypage-avatar{overflow:hidden}

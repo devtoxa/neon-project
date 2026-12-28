@@ -181,3 +181,18 @@ export const useUiStore = create<UiState>()(
 );
 
 export const toast = (msg: string) => useUiStore.getState().showToast(msg);
+
+// --------------------------------------------- admin flags (자동발주 / 발주 추천 ON·OFF)
+
+interface AdminFlagsState {
+  /** null = 아직 설정을 불러오지 않음. true = 자동발주 ON → 관리자 발주 탭 잠금 */
+  autoOrderEnabled: boolean | null;
+  forecastEnabled: boolean | null;
+  setFlags: (v: { autoOrderEnabled?: boolean | null; forecastEnabled?: boolean | null }) => void;
+}
+
+export const useAdminFlagsStore = create<AdminFlagsState>((set) => ({
+  autoOrderEnabled: null,
+  forecastEnabled: null,
+  setFlags: (v) => set((s) => ({ ...s, ...v })),
+}));

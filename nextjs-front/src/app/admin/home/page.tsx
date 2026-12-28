@@ -8,7 +8,7 @@ import { MiniPager } from '@/components/Pagination';
 import StatusBadge from '@/components/StatusBadge';
 import { errMsg, get } from '@/lib/api';
 import { shortOrderNo, won } from '@/lib/format';
-import { toast } from '@/lib/store';
+import { toast, useAdminFlagsStore } from '@/lib/store';
 import type { DashboardResponse } from '@/lib/types';
 
 /** Admin home: 4 KPI cards + (최근 판매 / TOP5) and (발주 필요) panels with independent mini pagination. */
@@ -17,6 +17,7 @@ export default function AdminHomePage() {
   const [orderPage, setOrderPage] = useState(1);
   const [needPage, setNeedPage] = useState(1);
   const [data, setData] = useState<DashboardResponse | null>(null);
+  const autoOrderEnabled = useAdminFlagsStore((s) => s.autoOrderEnabled);
 
   const load = useCallback(
     async (op: number, np: number) => {
@@ -65,7 +66,12 @@ export default function AdminHomePage() {
           <br />
           <b>{data.todayCount}건</b>
         </div>
-        <div className="card kpi" style={{ cursor: 'pointer' }} onClick={() => router.push('/admin/orders')}>
+        <div
+          className="card kpi"
+          style={{ cursor: 'pointer' }}
+          title={autoOrderEnabled === true ? '자동발주가 켜져 있어 발주 탭 대신 설정으로 이동합니다' : undefined}
+          onClick={() => router.push(autoOrderEnabled === true ? '/admin/settings' : '/admin/orders')}
+        >
           발주 필요
           <br />
           <b>{data.needOrderCount}종</b>
@@ -157,8 +163,11 @@ export default function AdminHomePage() {
         <div className="dash-card">
           <h3>
             발주 필요
-            <button className="mini-link" onClick={() => router.push('/admin/orders')}>
-              발주하기
+            <button
+              className="mini-link"
+              onClick={() => router.push(autoOrderEnabled === true ? '/admin/settings' : '/admin/orders')}
+            >
+              {autoOrderEnabled === true ? '자동발주 ON' : '발주하기'}
             </button>
           </h3>
           <div className="dash-body">
