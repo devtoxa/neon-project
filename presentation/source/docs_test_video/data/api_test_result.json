@@ -1,0 +1,207 @@
+{
+  "ranAt": "2026-12-28 15:43",
+  "total": 24,
+  "passed": 24,
+  "failed": 0,
+  "durationSec": 14.7,
+  "groups": [
+    {
+      "title": "인증·보안",
+      "items": [
+        {
+          "no": 1,
+          "name": "관리자 로그인 · JWT Access + Refresh 쿠키 발급",
+          "ok": true,
+          "detail": "role=OWNER",
+          "ms": 79
+        },
+        {
+          "no": 2,
+          "name": "사용자 로그인 성공 · 잘못된 비밀번호 401 차단",
+          "ok": true,
+          "detail": "login=200 bad=401",
+          "ms": 292
+        },
+        {
+          "no": 3,
+          "name": "Refresh 토큰 회전 · 이전 토큰 재사용 차단",
+          "ok": true,
+          "detail": "rotate=200 reuse=401",
+          "ms": 396
+        },
+        {
+          "no": 4,
+          "name": "권한 차단: 사용자→관리자 API 403 · 비로그인 보호 API 401",
+          "ok": true,
+          "detail": "userToAdmin=403 guest=401",
+          "ms": 10
+        },
+        {
+          "no": 5,
+          "name": "회원가입 검증(형식 오류 400) · 정상 가입 200",
+          "ok": true,
+          "detail": "invalid=400 signup=200",
+          "ms": 234
+        }
+      ]
+    },
+    {
+      "title": "상품·노출 규칙",
+      "items": [
+        {
+          "no": 6,
+          "name": "홈 카테고리 카드 4개 · 랭킹에 순위변동(delta) 없음",
+          "ok": true,
+          "detail": "cards=4 rankKeys=['product', 'rank']",
+          "ms": 33
+        },
+        {
+          "no": 7,
+          "name": "사용자 상품 상세: 안전재고·위치 비노출, 댓글 개수 제공",
+          "ok": true,
+          "detail": "keys=['brand', 'category', 'description', 'id', 'imageUrl', 'images', 'likes', 'modelName', 'name', 'price', 'rating', 'salesCount', 'spec', 'status', 'stock', 'unit']",
+          "ms": 248
+        },
+        {
+          "no": 8,
+          "name": "리뷰 댓글·의견 댓글 페이지 구조(5개씩) 응답",
+          "ok": true,
+          "detail": "reviews total=1 pages=1 · opinions total=1",
+          "ms": 32
+        }
+      ]
+    },
+    {
+      "title": "재고·주문·환불",
+      "items": [
+        {
+          "no": 9,
+          "name": "주문 생성 → 재고 2 차감 · 판매량 2 증가 · 상태 접수",
+          "ok": true,
+          "detail": "20261228-0001 stock 128→126 sales 33→35",
+          "ms": 51
+        },
+        {
+          "no": 10,
+          "name": "재고 초과 주문 차단(400) · 재고 음수 방지",
+          "ok": true,
+          "detail": "LED 전구 9W 재고가 부족해요 (현재 126개)",
+          "ms": 10
+        },
+        {
+          "no": 11,
+          "name": "주문 상태 흐름(접수→준비 중→배송 중→배송 완료) · doneAt 기록",
+          "ok": true,
+          "detail": "state=배송 완료 doneAt=15:43",
+          "ms": 48
+        },
+        {
+          "no": 12,
+          "name": "배송 완료 주문 리뷰 작성 · 내 리뷰 목록 반영",
+          "ok": true,
+          "detail": "reviewId=76",
+          "ms": 36
+        },
+        {
+          "no": 13,
+          "name": "환불요청 → 환불완료 · 재고 복원 · 판매량 원복",
+          "ok": true,
+          "detail": "stock 126→128 sales 35→33",
+          "ms": 31
+        },
+        {
+          "no": 14,
+          "name": "관리자 재고 수정 → 수동조정(ADJUST) 변동 이력 기록",
+          "ok": true,
+          "detail": "stock 128→129 movement=수동조정",
+          "ms": 21
+        }
+      ]
+    },
+    {
+      "title": "발주·수요예측",
+      "items": [
+        {
+          "no": 15,
+          "name": "수요예측 overview: source=ai · 상품 57종 결과",
+          "ok": true,
+          "detail": "source=ai products=57 model0=지수평활법",
+          "ms": 53
+        },
+        {
+          "no": 16,
+          "name": "발주 후보(재고부족/수요예측부족) · 추천 발주량 계산",
+          "ok": true,
+          "detail": "total=8 first=케이블타이 50개 qty=14 badge=재고부족",
+          "ms": 25
+        },
+        {
+          "no": 17,
+          "name": "자동발주 ON → 수동 발주(전체/선택) 400 차단",
+          "ok": true,
+          "detail": "자동발주가 켜져 있어 수동 발주를 사용할 수 없어요. 설정에서 자동발주를 끄면 사용할 수 있어요.",
+          "ms": 34
+        },
+        {
+          "no": 18,
+          "name": "자동발주 OFF → 선택발주 즉시 입고 · 재고 반영",
+          "ok": true,
+          "detail": "20261228-0001 케이블타이 50개 x14 stock 15→29",
+          "ms": 92
+        }
+      ]
+    },
+    {
+      "title": "문의·의견·프로필",
+      "items": [
+        {
+          "no": 19,
+          "name": "문의 작성 → 관리자 답글 → 해결됨은 고객만(관리자 403)",
+          "ok": true,
+          "detail": "inquiryId=62 adminResolve=403 ownerResolve=200",
+          "ms": 49
+        },
+        {
+          "no": 20,
+          "name": "의견 댓글 금칙어 마스킹 · 삭제",
+          "ok": true,
+          "detail": "이건 ** 상품인데 좋아요",
+          "ms": 25
+        },
+        {
+          "no": 21,
+          "name": "프로필 사진: 전용 폴더 저장(파일 ID) · 서빙 · 삭제",
+          "ok": true,
+          "detail": "id=92edae88df494e46897019b060084b68 serve=200 deleted=404",
+          "ms": 333
+        }
+      ]
+    },
+    {
+      "title": "AI·파일",
+      "items": [
+        {
+          "no": 22,
+          "name": "챗봇 RAG: 상품 데이터 근거 답변 · 출처 · 한자 없음",
+          "ok": true,
+          "detail": "model=qwen2.5:1.5b answer=재고는 현재 129 개입니다. 가격은 4,500 원 입니다. 전기·설치 작업은 전문…",
+          "ms": 11697
+        },
+        {
+          "no": 23,
+          "name": "상품 추천: Chroma 벡터 유사도 + 추천 사유",
+          "ok": true,
+          "detail": "n=5 top=LED 전구 7W · 같은 조명 카테고리 · 유사도 86%",
+          "ms": 185
+        },
+        {
+          "no": 24,
+          "name": "관리자 상품 이미지 업로드 · 정적 서빙",
+          "ok": true,
+          "detail": "/api/v1/files/6837fe4058794ebfa3f0fb6059d7a889.png → 200",
+          "ms": 214
+        }
+      ]
+    }
+  ]
+}

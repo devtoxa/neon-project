@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>NEON — 문서 정리 &amp; 테스트</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">[ NEON ]</div>
+  <div class="crumb">문서 정리 &amp; 테스트</div>
+  <div class="chip"><span class="dot"></span> 실제 실행 결과 기반</div>
+</header>
+
+<div class="layout">
+  <nav class="side" id="nav">
+    <div class="nav-title">문서 정리</div>
+    <button class="nav on" data-view="map"><b>문서 지도</b><small>프로젝트 구조와 문서 역할</small></button>
+    <button class="nav" data-view="readme"><b>README.md</b><small>실행·구조·화면·API 안내</small></button>
+    <button class="nav" data-view="agents"><b>AGENTS.md</b><small>결정 사항과 서버 규칙</small></button>
+    <button class="nav" data-view="aidocs"><b>AI 문서 7종</b><small>챗봇 RAG 근거 문서</small></button>
+    <div class="nav-title">테스트</div>
+    <button class="nav" data-view="build"><b>빌드·타입 검사</b><small>Spring · TypeScript · Next.js</small></button>
+    <button class="nav" data-view="api"><b>API 통합 테스트</b><small>실제 서버 대상 24개 항목</small></button>
+    <button class="nav" data-view="e2e"><b>E2E 검증</b><small>Playwright 31 + 8개 항목</small></button>
+    <div class="nav-title">정리</div>
+    <button class="nav" data-view="summary"><b>정리 요약</b><small>문서와 테스트 결과 한눈에</small></button>
+  </nav>
+
+  <main id="main">
+    <!-- 문서 지도 -->
+    <section class="view on" id="view-map">
+      <div class="page">
+        <div class="page-head">
+          <span class="k">DOCS MAP</span>
+          <h1>문서 지도</h1>
+          <p>프로젝트 구조와 문서의 역할을 한눈에 정리했습니다.</p>
+        </div>
+        <div class="map-grid">
+          <div class="tree-card">
+            <div class="tree-title">PROJECT STRUCTURE</div>
+            <pre>neon-project/
+├─ nextjs-front/     Next.js 16 (:3000)
+│   ├─ src/app/      user/** · admin/** · login · signup · about
+│   ├─ src/components/  Header · Chatbot · BuyModal · Pager ...
+│   └─ src/lib/      api.ts · store.ts · types.ts
+├─ spring-server/    Spring Boot 4.1.4 / JDK 25 (:8080)
+│   └─ src/main/java/com/neon/server/
+│       auth user product order purchase
+│       inquiry review settings forecast ai chat
+├─ python-ai/        FastAPI (:8001)
+│   ├─ app/          forecast · recommend · chatbot · rag
+│   ├─ docs/         AI 문서 7종 (32청크)
+│   └─ data/chroma/  벡터 저장소
+├─ scripts/          start-all.ps1 등 실행 스크립트
+├─ presentation/     screenshots/ · source/ (생성 스크립트)
+├─ README.md         실행·구조·화면·API 안내
+├─ AGENTS.md         결정 사항·서버 규칙
+└─ .env / .env.example   비밀값 분리 (루트 .env는 git 제외)</pre>
+          </div>
+          <div class="doc-cards">
+            <div class="dcard"><div class="ic">01</div><div><b>README.md</b><span>준비물·환경 변수·실행 순서·화면 구성·API 요약</span></div><em>실행 안내</em></div>
+            <div class="dcard"><div class="ic">02</div><div><b>AGENTS.md</b><span>프로토타입 이후 결정 사항과 반드시 지킬 서버 규칙</span></div><em>규칙</em></div>
+            <div class="dcard"><div class="ic">03</div><div><b>.env.example</b><span>DB·JWT·내부 토큰·Ollama 환경 변수 예시 (실제 값은 .env)</span></div><em>환경 설정</em></div>
+            <div class="dcard"><div class="ic">04</div><div><b>python-ai/docs · 7종</b><span>회사정보·이메일상담·규격서·안전수칙·설치방법·반품환불·FAQ</span></div><em>RAG 근거</em></div>
+            <div class="dcard"><div class="ic">05</div><div><b>storyboard.md</b><span>시연 영상의 장면별 대본과 자막 요약</span></div><em>시연 대본</em></div>
+          </div>
+        </div>
+        <div class="flow-strip">
+          <div class="fcard"><b>실행 문서</b><span>README.md 하나로 준비물, 환경 변수, 세 서버 실행, 화면과 API를 확인합니다.</span></div>
+          <div class="fcard"><b>규칙 문서</b><span>AGENTS.md에 바뀐 결정과 재고·인증·AI 원칙을 계속 쌓아 둡니다.</span></div>
+          <div class="fcard"><b>근거 문서</b><span>docs 7종을 32청크로 나눠 Chroma에 임베딩하고 챗봇이 출처로 인용합니다.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- README -->
+    <section class="view" id="view-readme">
+      <div class="page">
+        <div class="page-head">
+          <span class="k">DOCS · 01</span>
+          <h1>README.md</h1>
+          <p>프로젝트 개요·구조, 실행 방법, 화면 구성, API를 한 문서에 정리</p>
+        </div>
+        <div class="doc-card markdown" id="readmeContent"></div>
+      </div>
+    </section>
+
+    <!-- AGENTS -->
+    <section class="view" id="view-agents">
+      <div class="page">
+        <div class="page-head">
+          <span class="k">DOCS · 02</span>
+          <h1>AGENTS.md</h1>
+          <p>프로젝트에서 내린 결정 사항과 반드시 지킬 서버 규칙</p>
+        </div>
+        <div class="doc-card markdown" id="agentsContent"></div>
+      </div>
+    </section>
+
+    <!-- AI 문서 7종 -->
+    <section class="view" id="view-aidocs">
+      <div class="page">
+        <div class="page-head">
+          <span class="k">DOCS · 03</span>
+          <h1>AI 문서 7종</h1>
+          <p>챗봇 RAG가 근거로 사용하는 마크다운 문서 — 7종 · 32청크 · Chroma 1.5.9</p>
+        </div>
+        <div class="ai-top">
+          <div class="ai-stat dark"><b>7종 → 32청크</b><span>문서를 제목·섹션 단위로 나눠 384차원 해시 임베딩으로 저장</span></div>
+          <div class="ai-stat"><b>Chroma 1.5.9 · Ollama</b><span>벡터+어휘 하이브리드 검색 후 qwen2.5:1.5b가 답변·출처 표시</span></div>
+        </div>
+        <div class="ai-grid" id="aiGrid"></div>
+        <div class="ai-flow">
+          <b>RAG 흐름</b>
+          <span class="st">MD 문서 7종</span><span class="ar">→</span>
+          <span class="st">청킹 32개</span><span class="ar">→</span>
+          <span class="st">해시 임베딩 384차원</span><span class="ar">→</span>
+          <span class="st">Chroma neon_docs</span><span class="ar">→</span>
+          <span class="st">하이브리드 검색 (임계 0.22)</span><span class="ar">→</span>
+          <span class="st">Ollama Qwen 답변 + 출처</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 빌드·타입 검사 -->
+    <section class="view" id="view-build">
+      <div class="page">
+        <div class="page-head">
+          <span class="k">TEST · 01</span>
+          <h1>빌드·타입 검사</h1>
+          <p>세 프로젝트의 컴파일·타입 검사·운영 빌드를 실제로 실행한 결과입니다.</p>
+        </div>
+        <div class="build-steps" id="buildSteps"></div>
+      </div>
+    </section>
+
+    <!-- API 통합 테스트 -->
+    <section class="view" id="view-api">
+      <div class="page">
+        <div class="page-head">
+          <span class="k">TEST · 02</span>
+          <h1>API 통합 테스트</h1>
+          <p>실제로 띄운 Spring(:8080) · MySQL · FastAPI(:8001) · Ollama에 요청한 결과입니다.</p>
+        </div>
+        <div class="stat-strip" id="apiStats"></div>
+        <div class="api-grid" id="apiGrid"></div>
+      </div>
+    </section>
+
+    <!-- E2E -->
+    <section class="view" id="view-e2e">
+      <div class="page">
+        <div class="page-head">
+          <span class="k">TEST · 03</span>
+          <h1>E2E 검증</h1>
+          <p>Playwright가 실제 Chromium에서 운영 빌드(:3000)를 조작하며 확인한 결과입니다.</p>
+        </div>
+        <div class="e2e-total" id="e2eTotals"></div>
+        <div class="e2e-grid" id="e2eGrid"></div>
+      </div>
+    </section>
+
+    <!-- 정리 요약 -->
+    <section class="view" id="view-summary">
+      <div class="page">
+        <div class="page-head">
+          <span class="k">SUMMARY</span>
+          <h1>정리 요약</h1>
+          <p>문서 정리와 테스트 검증 결과를 한 화면에 모았습니다.</p>
+        </div>
+        <div class="sum-stats" id="sumStats"></div>
+        <div class="sum-panels">
+          <div class="spanel">
+            <div class="sh">문서 정리</div>
+            <ul>
+              <li><span class="ok">✓</span><span><b>README.md</b> — 준비물·환경 변수·실행·화면 구성·백엔드/API 요약</span></li>
+              <li><span class="ok">✓</span><span><b>AGENTS.md</b> — 결정 사항(챗봇·전체발주·자동발주 잠금·페이징 등)과 서버 규칙</span></li>
+              <li><span class="ok">✓</span><span><b>.env.example</b> — 비밀값을 코드와 분리하는 환경 변수 예시</span></li>
+              <li><span class="ok">✓</span><span><b>python-ai/docs 7종</b> — 챗봇 RAG 근거 문서 32청크</span></li>
+              <li><span class="ok">✓</span><span><b>storyboard.md</b> — 시연 영상 장면별 대본</span></li>
+            </ul>
+          </div>
+          <div class="spanel">
+            <div class="sh">테스트 검증</div>
+            <ul>
+              <li><span class="ok">✓</span><span><b>빌드·타입 검사 3/3</b> — Spring 컴파일 · TypeScript · Next.js 운영 빌드</span></li>
+              <li><span class="ok">✓</span><span><b>API 통합 테스트 24/24</b> — 인증·권한·재고·주문·환불·발주·문의·프로필·AI</span></li>
+              <li><span class="ok">✓</span><span><b>E2E 화면·흐름 31/31</b> — 게스트→로그인→구매→주문→댓글 페이징→챗봇→관리자</span></li>
+              <li><span class="ok">✓</span><span><b>E2E 자동발주 잠금 8/8</b> — ON일 때 발주 탭 회색·접근 차단, OFF일 때 복구</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sum-note"><b>모든 수치와 로그는 실제 실행 결과입니다.</b> 재현 스크립트: <b>test_api.py</b> · <b>capture.cjs</b> · <b>check_auto_order_lock.cjs</b> (presentation/source)</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

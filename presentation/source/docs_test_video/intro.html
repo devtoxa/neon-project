@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>NEON — 문서 정리 &amp; 테스트</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; color: #111; background: #f5f5f5; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; }
+  .top { height: 64px; background: #fff; border-bottom: 2px solid #111; display: flex; align-items: center; gap: 16px; padding: 0 28px; flex: none; }
+  .brand { font-size: 21px; font-weight: 800; letter-spacing: 2px; }
+  .crumb { font-size: 16px; color: #555; border-left: 1px solid #ccc; padding-left: 16px; }
+  .chip { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #333; border: 1px solid #bbb; background: #fafafa; padding: 6px 13px; }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: #1a7f37; display: inline-block; }
+  .stage { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 130px 40px; }
+  .tag { font-family: Consolas, monospace; font-size: 19px; font-weight: 700; letter-spacing: 3px; color: #666; opacity: 0; animation: up .7s .25s forwards; }
+  h1 { margin: 18px 0 14px; font-size: 104px; line-height: 1.08; letter-spacing: -3px; opacity: 0; animation: up .8s .55s forwards; }
+  h1 em { font-style: normal; background: #111; color: #fff; padding: 0 18px 4px; }
+  .sub { margin: 0; font-size: 30px; color: #444; line-height: 1.5; opacity: 0; animation: up .8s .9s forwards; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 58px; opacity: 0; animation: up .8s 1.35s forwards; }
+  .stat { background: #fff; border: 1px solid #111; border-top: 7px solid #111; padding: 22px 26px 20px; }
+  .stat b { display: block; font-size: 46px; line-height: 1.1; }
+  .stat span { display: block; font-size: 16.5px; color: #666; margin-top: 8px; word-break: keep-all; line-height: 1.38; }
+  .stat.dark { background: #111; color: #fff; }
+  .stat.dark span { color: #bbb; }
+  .note { margin-top: 30px; font-size: 18px; color: #777; opacity: 0; animation: up .8s 1.8s forwards; }
+  .note b { color: #111; }
+  .bar { position: fixed; left: 0; bottom: 0; height: 10px; width: 100%; background: #111; transform-origin: left; animation: grow 4.2s linear forwards; }
+  @keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">[ NEON ]</div>
+    <div class="crumb">문서 정리 &amp; 테스트</div>
+    <div class="chip"><span class="dot"></span> 실제 실행 결과 기반</div>
+  </header>
+  <section class="stage">
+    <div class="tag">NEON PROJECT · DOCS &amp; TEST</div>
+    <h1>문서 정리 <em>&amp;</em> 테스트</h1>
+    <p class="sub">실제 파일과 실제 실행 결과로 정리한 기록을, 자막과 함께 천천히 살펴봅니다.</p>
+    <div class="stats">
+      <div class="stat"><b>문서 5종</b><span>README · AGENTS · .env.example<br>AI 문서 7종 · storyboard</span></div>
+      <div class="stat"><b>빌드 3 / 3</b><span>Spring 컴파일 · TypeScript<br>Next.js 운영 빌드</span></div>
+      <div class="stat dark"><b>API 24 / 24</b><span>실제 서버 대상 통합 테스트</span></div>
+      <div class="stat"><b>E2E 39 / 39</b><span>화면·흐름 31 + 자동발주 잠금 8</span></div>
+    </div>
+    <p class="note">화면의 모든 수치와 로그는 <b>실제 파일과 실행 결과</b>를 그대로 옮겼습니다.</p>
+  </section>
+  <div class="bar"></div>
+</body>
+</html>

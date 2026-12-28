@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-28T05:37:44.054Z",
+  "when": "2026-12-28T06:44:13.417Z",
   "total": 31,
   "failed": 0,
   "results": [
@@ -36,7 +36,7 @@
     {
       "name": "상품 상세 URL 진입",
       "ok": true,
-      "detail": "http://localhost:3000/user/products/173"
+      "detail": "http://localhost:3000/user/products/572"
     },
     {
       "name": "사용자 상세에 안전재고 미표시",
@@ -111,7 +111,7 @@
     {
       "name": "챗봇 응답 수신",
       "ok": true,
-      "detail": "5.5s"
+      "detail": "5.4s"
     },
     {
       "name": "챗봇 응답에 한자 없음",
@@ -136,7 +136,7 @@
     {
       "name": "선택발주 완료 및 목록 갱신",
       "ok": true,
-      "detail": "센서등 복도"
+      "detail": "케이블타이 50개"
     },
     {
       "name": "재고 변동 이력에 발주입고 기록",
