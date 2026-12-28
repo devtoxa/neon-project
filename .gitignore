@@ -1,0 +1,15 @@
+.env
+.env.local
+.tools/
+node_modules/
+.next/
+out/
+target/
+.venv/
+__pycache__/
+*.pyc
+python-ai/data/
+spring-server/logs/
+spring-server/uploads/
+*.log
+.DS_Store
