@@ -1,0 +1,162 @@
+{
+  "when": "2026-12-28T05:37:44.054Z",
+  "total": 31,
+  "failed": 0,
+  "results": [
+    {
+      "name": "사용자 홈 카테고리 카드 4개",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "사용자 홈 랭킹에 순위변동 표시 없음",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "게스트 헤더에 로그인/회원가입 노출",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "게스트에게 챗봇 버튼 숨김",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "조명 카테고리 상품 8개",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "조명 카테고리 우측 TOP10",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "상품 상세 URL 진입",
+      "ok": true,
+      "detail": "http://localhost:3000/user/products/173"
+    },
+    {
+      "name": "사용자 상세에 안전재고 미표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "사용자 상세에 위치 미표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "함께 보면 좋은 상품 추천 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "게스트 담기 클릭 시 로그인 이동",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "로그인 후 헤더 회원 메뉴 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "구매 모달 수량 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "장바구니 배지 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "장바구니 상품/합계 표시",
+      "ok": true,
+      "detail": "장바구니 / "
+    },
+    {
+      "name": "주문 생성 후 주문/배송 조회에 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "회원정보 드롭다운 열림",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "리뷰 댓글 페이징(1페이지 5개)",
+      "ok": true,
+      "detail": "total=7"
+    },
+    {
+      "name": "의견 댓글 페이징(1페이지 5개)",
+      "ok": true,
+      "detail": "total=7"
+    },
+    {
+      "name": "리뷰 댓글 2페이지 전환",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "의견 댓글 2페이지 전환",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "챗봇 응답 수신",
+      "ok": true,
+      "detail": "5.5s"
+    },
+    {
+      "name": "챗봇 응답에 한자 없음",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "관리자 로그인 후 대시보드",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "판매 캘린더 날짜 선택 상세 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "발주 후보 목록 표시",
+      "ok": true,
+      "detail": "rows=5"
+    },
+    {
+      "name": "선택발주 완료 및 목록 갱신",
+      "ok": true,
+      "detail": "센서등 복도"
+    },
+    {
+      "name": "재고 변동 이력에 발주입고 기록",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "관리자 상품 상세에 위치/안전재고 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "관리자 상품 상세 댓글 페이저 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "브라우저 콘솔 치명 오류 없음",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

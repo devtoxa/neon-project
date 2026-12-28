@@ -8,6 +8,7 @@ neon-project/
 ├─ spring-server/  Spring Boot 4.1.4 / JDK 25 (:8080)  인증·상품·재고·주문·발주·문의·리뷰·설정·판매
 ├─ nextjs-front/   Next.js 16 / React 19 / Zustand / Tailwind (:3000)  관리자·사용자 화면
 ├─ scripts/        로컬 실행 스크립트 (PowerShell)
+├─ presentation/   발표 자료 (PPTX·PDF·시연 영상 MP4, presentation/README.md 참고)
 └─ .env            로컬 개발 비밀값 (git 제외, .env.example 참고)
 ```
 
