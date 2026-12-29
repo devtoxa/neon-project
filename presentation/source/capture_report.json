@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-28T06:44:13.417Z",
+  "when": "2026-12-28T07:29:18.789Z",
   "total": 31,
   "failed": 0,
   "results": [
@@ -36,7 +36,7 @@
     {
       "name": "상품 상세 URL 진입",
       "ok": true,
-      "detail": "http://localhost:3000/user/products/572"
+      "detail": "http://localhost:3000/user/products/686"
     },
     {
       "name": "사용자 상세에 안전재고 미표시",
@@ -111,7 +111,7 @@
     {
       "name": "챗봇 응답 수신",
       "ok": true,
-      "detail": "5.4s"
+      "detail": "10.7s"
     },
     {
       "name": "챗봇 응답에 한자 없음",

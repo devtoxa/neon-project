@@ -72,7 +72,7 @@ def textbox(slide, x, y, w, h, paras, anchor=MSO_ANCHOR.TOP, align=PP_ALIGN.LEFT
         para.line_spacing = p.get("line", 1.18)
         run = para.add_run()
         run.text = p.get("t", "")
-        set_run(run, size=p.get("size", 13), bold=p.get("bold", False), color=p.get("color", BLACK))
+        set_run(run, size=p.get("size", 13), bold=p.get("bold", False), color=p.get("color", BLACK), name=p.get("name", FONT))
     return tb
 
 
@@ -129,7 +129,7 @@ def footer(slide, idx=None):
     rect(slide, 0.6, 7.04, 12.13, 0.012, fill=LINE, line=None)
     textbox(slide, 0.6, 7.09, 8.0, 0.25, [{"t": "NEON — 전기·조명·철물 재고관리·온라인 판매 풀스택", "size": 8.5, "color": MIDGRAY}])
     if idx is not None:
-        textbox(slide, 11.9, 7.09, 0.85, 0.25, [{"t": f"{idx:02d} / 14", "size": 8.5, "color": MIDGRAY, "align": PP_ALIGN.RIGHT}])
+        textbox(slide, 11.9, 7.09, 0.85, 0.25, [{"t": f"{idx:02d} / 15", "size": 8.5, "color": MIDGRAY, "align": PP_ALIGN.RIGHT}])
 
 
 def new_slide():
@@ -178,7 +178,7 @@ textbox(s, 0.7, 6.35, 5.9, 0.6, [
 rect(s, 7.05, 0, 6.283, SH, fill=PALE, line=None)
 add_image(s, "01_user_home.png", 7.5, 1.15, 5.4, 3.6, shadow=True)
 textbox(s, 7.5, 4.9, 5.4, 0.3, [{"t": "사용자 홈 — 4개 카테고리 카드 · TOP 10 순위", "size": 10, "color": GRAY}])
-for i, (label, val) in enumerate([("상품", "57종 (공개 45)"), ("문서 RAG", "7종 · 32청크"), ("E2E 검증", "31 / 31")]):
+for i, (label, val) in enumerate([("상품", "57종 (공개 45)"), ("문서 RAG", "7종 · 32청크"), ("E2E 검증", "39 / 39")]):
     x = 7.5 + i * 1.82
     rect(s, x, 5.55, 1.68, 1.05, fill=WHITE, line=LINE)
     textbox(s, x + 0.12, 5.68, 1.45, 0.28, [{"t": label, "size": 9.5, "color": GRAY, "bold": True}])
@@ -193,9 +193,9 @@ agenda = [
     ("01", "프로젝트 개요", "프로토타입에서 풀스택으로 — 목표와 원칙"),
     ("02", "시스템 아키텍처", "호출 방향과 구성 요소, 기술 스택"),
     ("03", "사용자 서비스", "홈·카테고리·상품 상세·장바구니·주문·리뷰·프로필"),
-    ("04", "관리자 서비스", "대시보드·판매 캘린더·상품·재고·발주·문의·설정"),
+    ("04", "관리자 서비스", "대시보드·판매·상품·재고·발주·자동발주 잠금·설정"),
     ("05", "AI 기능", "수요예측 · 상품 추천 · RAG 챗봇"),
-    ("06", "검증과 실행", "테스트 결과 · 시연 영상 · 실행 방법"),
+    ("06", "검증과 실행", "빌드·API·E2E 검증 · 문서/테스트 영상 · 실행 방법"),
 ]
 for i, (num, title, desc) in enumerate(agenda):
     col = i % 2
@@ -221,7 +221,7 @@ textbox(s, 0.6, 1.78, 7.4, 5.0, bullets([
     ("데이터 원칙", "재고는 Spring의 StockService만 변경, 모든 변동을 stock_movements에 기록, 재고 음수 금지, 삭제 대신 비활성화"),
     ("AI 폴백", "AI 서버가 꺼져도 Java 예측, 같은 카테고리 추천, 상품 데이터 기반 챗봇으로 동작"),
 ], size=12.5, space_after=11))
-stats = [("57종", "등록 상품 (공개 45종)"), ("129건", "시드 데모 판매 (최근 85일)"), ("7종 · 32청크", "RAG 문서와 인덱스"), ("31 / 31", "Playwright E2E 검증")]
+stats = [("57종", "등록 상품 (공개 45종)"), ("129건", "시드 데모 판매 (최근 85일)"), ("7종 · 32청크", "RAG 문서와 인덱스"), ("39 / 39", "Playwright E2E 39건")]
 for i, (big, small) in enumerate(stats):
     col = i % 2
     row = i // 2
@@ -317,7 +317,7 @@ tree = [
     "│   ├─ docs/         MD 7종 (회사·규격·안전·설치·환불·FAQ)",
     "│   └─ data/chroma/  벡터 저장소",
     "├─ scripts/          start-all.ps1 등",
-    "├─ presentation/     PPT · PDF · 시연 영상",
+    "├─ presentation/     PPT · PDF · 문서/테스트 영상",
     "└─ .env              비밀값 (git 제외)",
 ]
 textbox(s, 7.65, 2.38, 4.95, 4.15, [{"t": line, "size": 9.6, "color": RGBColor(0xE6, 0xE6, 0xE6), "space_after": 1.5, "line": 1.05} for line in tree])
@@ -451,14 +451,32 @@ textbox(s, 0.6, 5.9, 6.0, 1.08, bullets([
 ], size=11.2, space_after=3))
 textbox(s, 6.8, 5.9, 5.95, 1.08, bullets([
     "추천 발주량 = max(0, round(7일 예측 + 안전재고 − 현재재고)), 표시 기간 +30일 고정",
-    "전체발주(현재 필터 전체)·선택발주(체크 상품) 즉시 입고, 발주 수량은 1보다 커야 함 · 설정 OFF 가능",
+    "전체발주·선택발주 즉시 입고(추천 수량 1이면 2로 보정) · 자동발주 ON이면 수동 발주 잠금(다음 장)",
 ], size=11.2, space_after=3))
 
 # =====================================================================
-# 13 인증·보안·데이터 원칙
+# 13 자동발주 설정과 발주 탭 잠금
 # =====================================================================
 s = new_slide()
-header(s, "SECURITY & RULES", "인증·보안과 데이터 원칙", "프로토타입의 데모 규칙을 실제 서버 규칙으로 옮겼습니다.", 13)
+header(s, "ADMIN · 04", "자동발주 설정과 발주 탭 잠금", "관리자 설정에서 자동발주를 켜면 수동 발주를 잠그고, 끄면 전체발주·선택발주를 다시 사용할 수 있습니다.", 13)
+add_image(s, "26_admin_settings_auto_on.png", 0.6, 1.72, 5.95, 3.72)
+add_image(s, "27_admin_orders_locked.png", 6.8, 1.72, 5.95, 3.72)
+small_label(s, 0.6, 5.5, 5.9, "설정 — 자동발주 ON, 좌측 발주 탭 회색 처리")
+small_label(s, 6.8, 5.5, 5.95, "/admin/orders 직접 접근 — 후보 없이 잠금 안내와 설정 이동 버튼만 표시")
+textbox(s, 0.6, 5.9, 6.0, 1.1, bullets([
+    "기본 OFF · ON이면 좌측 발주 탭이 회색(클릭 불가)으로 잠기고 대시보드 발주 필요 카드는 설정으로 이동",
+    "설정을 OFF로 되돌리면 발주 탭과 전체발주·선택발주가 즉시 복구",
+], size=11.0, space_after=3))
+textbox(s, 6.8, 5.9, 5.95, 1.1, bullets([
+    "ON일 때 /admin/orders 직접 접근 시 후보를 불러오지 않고 잠금 안내만 표시, 서버도 수동 발주 요청을 400으로 차단",
+    "Playwright 자동발주 잠금 검증 8 / 8 통과 — 토글·회색 탭·직접 접근·대시보드 이동·복구 확인",
+], size=11.0, space_after=3))
+
+# =====================================================================
+# 14 인증·보안·데이터 원칙
+# =====================================================================
+s = new_slide()
+header(s, "SECURITY & RULES", "인증·보안과 데이터 원칙", "프로토타입의 데모 규칙을 실제 서버 규칙으로 옮겼습니다.", 14)
 rect(s, 0.6, 1.78, 5.95, 5.02, fill=WHITE, line=BLACK)
 rect(s, 0.6, 1.78, 5.95, 0.5, fill=BLACK, line=None)
 textbox(s, 0.78, 1.87, 5.6, 0.32, [{"t": "인증 · 보안", "size": 14.5, "bold": True, "color": WHITE}])
@@ -483,33 +501,33 @@ textbox(s, 6.98, 2.46, 5.55, 4.2, bullets([
 ], size=11.2, space_after=7))
 
 # =====================================================================
-# 14 검증 & 실행
+# 15 검증 & 실행
 # =====================================================================
 s = new_slide()
-header(s, "VERIFY & RUN", "검증 결과와 실행 방법", "실제 서버를 띄워 API·화면·AI 연동을 모두 확인했습니다.", 14)
+header(s, "VERIFY & RUN", "검증 결과와 실행 방법", "실제 서버를 띄워 빌드·API·화면·AI 연동을 모두 확인했습니다.", 15)
 rect(s, 0.6, 1.78, 6.2, 5.0, fill=PALE, line=LINE)
 textbox(s, 0.82, 1.92, 5.8, 0.32, [{"t": "검증 결과", "size": 15, "bold": True, "color": BLACK}])
 textbox(s, 0.82, 2.38, 5.8, 4.2, bullets([
-    ("Playwright E2E (운영 빌드)", "31 / 31 통과 — 게스트 홈→카테고리→상세→로그인→구매 모달→장바구니→주문→댓글 페이징→챗봇→관리자 전 화면"),
-    ("빌드·타입 검사", "tsc --noEmit, next build, mvnw package 모두 성공"),
-    ("API 시나리오", "회원가입·로그인·토큰 rotation, 재고 부족 차단, 상태 변경·환불 복원, 전체·선택발주, 파일 업로드, 권한 차단"),
-    ("AI 연동", "수요예측 source=ai, 추천 Chroma 유사도 사유, 챗봇 Qwen 응답(출처·한자 없음) 확인"),
-    ("시연 영상", "presentation/NEON_시연영상.mp4 (실제 화면 녹화)"),
-], size=11.2, space_after=7))
+    ("빌드·타입 검사 (3 / 3)", "mvnw compile, tsc --noEmit, next build 모두 성공"),
+    ("API 통합 테스트 (24 / 24)", "인증·권한, 재고·주문·환불, 발주·수요예측, 문의·의견·프로필, AI·파일 6개 영역"),
+    ("Playwright E2E (39 / 39)", "화면·흐름 31 + 자동발주 잠금 8 — 게스트 홈→주문→댓글 페이징→챗봇→관리자까지"),
+    ("AI 연동", "수요예측 source=ai, Chroma 추천 사유, 챗봇 Qwen 응답(출처·한자 없음) 확인"),
+    ("문서 정리·테스트 영상", "presentation/NEON_문서정리_테스트.mp4 — 5분 03초, 자막 40개, 실제 화면과 로그"),
+], size=11.0, space_after=7))
 rect(s, 7.0, 1.78, 5.73, 5.0, fill=WHITE, line=BLACK)
 textbox(s, 7.22, 1.92, 5.3, 0.32, [{"t": "실행 방법", "size": 15, "bold": True, "color": BLACK}])
 textbox(s, 7.22, 2.36, 5.3, 1.25, [
     {"t": "MySQL80 서비스와 Ollama 실행 후 루트에서", "size": 10.5, "color": GRAY},
-    {"t": ".\\.scripts\\start-all.ps1", "size": 13, "bold": True, "color": BLACK, "space_before": 3},
+    {"t": ".\\.scripts\\start-all.ps1", "size": 13, "bold": True, "color": BLACK, "space_before": 3, "name": "Consolas"},
     {"t": "python-ai :8001 / spring-server :8080 / nextjs-front :3000", "size": 10, "color": GRAY},
 ])
 rect(s, 7.22, 3.72, 5.3, 0.012, fill=LINE, line=None)
 textbox(s, 7.22, 3.86, 5.3, 2.7, bullets([
     ("사용자", "http://localhost:3000/user/home — 게스트 열람 가능"),
     ("관리자", "http://localhost:3000/admin/home"),
-    ("계정", "admin / admin (관리자) · user01~user03 / user01~user03 (사용자)"),
-    ("문서", "README.md · AGENTS.md · .env.example"),
-    ("산출물", "NEON_프로젝트_발표.pptx · NEON_프로젝트_발표.pdf · NEON_시연영상.mp4"),
+    ("계정", "admin / admin (관리자) · user01~03 / user01~03 (사용자)"),
+    ("문서", "README.md · AGENTS.md · .env.example · AI 문서 7종"),
+    ("산출물", "NEON_프로젝트_발표.pptx/.pdf · NEON_문서정리_테스트.mp4"),
 ], size=11.0, space_after=6))
 
 prs.save(str(OUT))
